@@ -493,6 +493,13 @@ elseif(TARGET expat::expat)
     target_link_libraries(libexpat INTERFACE expat::expat)
 endif ()
 
+# Force CMake to use the custom-built PNG library with prusaslicer_ symbol prefix
+if(SLIC3R_STATIC AND EXISTS "${CMAKE_PREFIX_PATH}/lib/libpng16.a")
+    set(PNG_PNG_INCLUDE_DIR "${CMAKE_PREFIX_PATH}/include/libpng16" CACHE PATH "Path to PNG include directory" FORCE)
+    set(PNG_LIBRARY "${CMAKE_PREFIX_PATH}/lib/libpng16.a" CACHE FILEPATH "Path to PNG library" FORCE)
+    message(STATUS "Using custom PNG library: ${PNG_LIBRARY}")
+endif()
+
 find_package(PNG REQUIRED)
 
 set(OpenGL_GL_PREFERENCE "LEGACY")
