@@ -506,10 +506,17 @@ endif ()
 if(SLIC3R_STATIC AND EXISTS "${CMAKE_PREFIX_PATH}/lib/libpng16.a")
     set(PNG_PNG_INCLUDE_DIR "${CMAKE_PREFIX_PATH}/include/libpng16" CACHE PATH "Path to PNG include directory" FORCE)
     set(PNG_LIBRARY "${CMAKE_PREFIX_PATH}/lib/libpng16.a" CACHE FILEPATH "Path to PNG library" FORCE)
+    set(PNG_LIBRARY_RELEASE "${CMAKE_PREFIX_PATH}/lib/libpng16.a" CACHE FILEPATH "Path to PNG library (release)" FORCE)
     message(STATUS "Using custom PNG library: ${PNG_LIBRARY}")
 endif()
 
 find_package(PNG REQUIRED)
+
+if(SLIC3R_STATIC AND EXISTS "${CMAKE_PREFIX_PATH}/lib/libpng16.a")
+    set(PNG_LIBRARIES "${CMAKE_PREFIX_PATH}/lib/libpng16.a" CACHE STRING "" FORCE)
+    set(PNG_INCLUDE_DIRS "${CMAKE_PREFIX_PATH}/include/libpng16" CACHE STRING "" FORCE)
+    message(STATUS "Overriding PNG_LIBRARIES: ${PNG_LIBRARIES}")
+endif()
 
 set(OpenGL_GL_PREFERENCE "LEGACY")
 find_package(OpenGL REQUIRED)
