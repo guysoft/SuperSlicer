@@ -297,7 +297,16 @@ if (NOT MSVC AND ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" OR "${CMAKE_CXX_COMP
         add_compile_options(-Wno-unknown-pragmas)
     endif()
 
+    # GCC 15+ checks template bodies before instantiation (-Wtemplate-body).
+    # Bundled CGAL headers trigger this on iterator.h (this->base() doesn't exist).
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag(-Wno-template-body HAS_WNO_TEMPLATE_BODY)
+    if(HAS_WNO_TEMPLATE_BODY)
+        add_compile_options(-Wno-template-body)
+    endif()
+
 endif()
+
 
 if (SLIC3R_ASAN)
     # ASAN should be available on MSVC starting with Visual Studio 2019 16.9
